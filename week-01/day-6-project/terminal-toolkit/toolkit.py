@@ -56,6 +56,10 @@ while True:
         tip_percent = int(input("Tip percent: "))
         people = int(input("People: "))
 
+        if people <= 0:
+            print("People must be greater than zero.")
+            continue
+
         tip = bill * tip_percent / 100
         total = bill + tip
         per_person = total / people
