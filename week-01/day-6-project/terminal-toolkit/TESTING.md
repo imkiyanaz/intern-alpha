@@ -125,3 +125,66 @@ chaos testing and hardening phase.
 3. Investigate remaining edge cases.
 4. Document unresolved limitations.
 5. Run regression tests after each fix.
+
+## Chaos Testing - After Hardening
+
+| ID | Scenario | Before | After |
+|---|---|---|---|
+| C01 | Empty menu input | PASS | PASS |
+| C02 | Empty conversion option | PASS | PASS |
+| C03 | Uppercase and spaces | PASS | PASS |
+| C04 | Persian menu digit | FAIL | FAIL |
+| C05 | Persian numeric input | PASS | PASS |
+| C06 | Comma-separated bill | FAIL | PASS |
+| C07 | Non-numeric conversion value | FAIL | FAIL |
+| C08 | Zero people | FAIL | PASS |
+| C09 | Negative people | FAIL | PASS |
+| C10 | Extremely large number | FAIL | FAIL |
+| C11 | NaN input | FAIL | FAIL |
+| C12 | Empty text | PASS | PASS |
+| C13 | Whitespace-only text | PASS | PASS |
+| C14 | Persian text with half-spaces | PASS | PASS |
+
+## Final Test Summary
+
+| Metric | Before | After |
+|---|---|---|
+| Total tests | 14 | 14 |
+| Passed | 7 | 10 |
+| Failed | 7 | 4 |
+| Pass rate | 50% | 71.43% |
+
+## Fixed Bugs
+
+- Zero and negative people counts are rejected.
+- Comma-separated bill amounts are supported.
+- Invalid people counts no longer crash the program.
+
+## Remaining Known Limitations
+
+- Non-numeric input may cause a ValueError.
+- Persian digits are not supported as menu choices.
+- Extremely large numbers may produce infinity.
+- NaN values are not rejected.
+- Incorrect comma placement is not validated.
+- Punctuation is included in word length.
+- Sentence counting is approximate.
+
+## Future Improvements
+
+- Add exception handling with try/except.
+- Improve numeric input validation.
+- Normalize Persian menu digits.
+- Reject non-finite numeric values.
+- Improve text tokenization.
+
+## Conclusion
+
+Two bugs were fixed in separate commits.
+Three previously failing chaos tests now pass.
+
+The chaos test pass rate improved from 50%
+to 71.43%.
+
+Remaining limitations are documented for
+future development.
