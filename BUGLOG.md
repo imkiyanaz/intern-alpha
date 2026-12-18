@@ -74,3 +74,119 @@
 - The incorrectly named file was removed.
 
 **Final result:** All tests passed!
+
+## Week 01 - Day 06 - Terminal Toolkit
+
+### Bug 01 - Invalid People Count
+
+- Project: terminal-toolkit
+- Component: Tip Calculator
+- Status: Fixed
+
+#### Symptom
+
+Entering zero as the number of people causes
+a ZeroDivisionError. Entering a negative number
+produces an invalid negative result.
+
+#### Hypothesis
+
+The program does not validate the number of
+people before performing division.
+
+#### Experiment
+
+Input:
+- Bill: 100000
+- Tip percent: 10
+- People: 0
+
+Result:
+ZeroDivisionError: float division by zero
+
+A second test with people = -2 produced
+a negative per-person amount.
+
+#### Root Cause
+
+The program divides the total bill by the
+number of people without checking the value.
+
+#### Fix
+
+Added a condition to reject zero and negative
+people counts before performing calculations.
+
+    if people <= 0:
+        print("People must be greater than zero.")
+        continue
+
+#### Test Added
+
+- C08: Zero people
+- C09: Negative people
+
+Both tests pass after the fix.
+
+#### Lesson
+
+Validate numeric input before performing
+mathematical operations.
+
+
+### Bug 02 - Comma-separated Bill Amount
+
+- Project: terminal-toolkit
+- Component: Tip Calculator
+- Status: Fixed
+
+#### Symptom
+
+Entering a bill amount such as 1,000 causes
+a ValueError.
+
+#### Hypothesis
+
+The float() function cannot directly convert
+a string containing commas.
+
+#### Experiment
+
+Input:
+- Bill: 1,000
+- Tip percent: 10
+- People: 2
+
+Result:
+ValueError when converting the bill to float.
+
+#### Root Cause
+
+The input contains a thousands separator
+that is not supported by float().
+
+#### Fix
+
+Remove commas before converting the input.
+
+    bill_input = input("Bill: ").strip().replace(",", "")
+    bill = float(bill_input)
+
+#### Test Added
+
+- C06: Comma-separated bill
+
+Expected and actual result after the fix:
+
+    Tip: 100.00
+    Total: 1,100.00
+    Per person: 550.00
+
+#### Lesson
+
+Normalize user input before converting
+it to a numeric data type.
+
+#### Remaining Limitation
+
+The position of commas is not validated.
