@@ -51,7 +51,18 @@ while True:
 
     elif choice == "2":
         print("--- Tip calculator ---")
-        # TODO: Implement tip calculator
+
+        bill = float(input("Bill: "))
+        tip_percent = int(input("Tip percent: "))
+        people = int(input("People: "))
+
+        tip = bill * tip_percent / 100
+        total = bill + tip
+        per_person = total / people
+
+        print(f"Tip: {tip:,.2f}")
+        print(f"Total: {total:,.2f}")
+        print(f"Per person: {per_person:,.2f}")
 
     elif choice == "3":
         print("--- Text stats ---")
