@@ -66,7 +66,37 @@ while True:
 
     elif choice == "3":
         print("--- Text stats ---")
-        # TODO: Implement text statistics
+
+        text = input("Text: ")
+
+        chars_with_spaces = len(text)
+        chars_no_spaces = len(text.replace(" ", ""))
+
+        words = text.split()
+        word_count = len(words)
+
+        if word_count > 0:
+            avg_word_length = chars_no_spaces / word_count
+            longest_word = max(words, key=len)
+        else:
+            avg_word_length = 0
+            longest_word = "N/A"
+
+        sentences = (
+            text.count(".")
+            + text.count("!")
+            + text.count("?")
+        )
+
+        reading_time = word_count / 200 * 60
+
+        print(f"Chars (with spaces): {chars_with_spaces}")
+        print(f"Chars (no spaces): {chars_no_spaces}")
+        print(f"Words: {word_count}")
+        print(f"Avg word length: {avg_word_length:.1f}")
+        print(f"Longest word: {longest_word}")
+        print(f"Sentences: {sentences}")
+        print(f"Reading time: {reading_time:.1f} s")
 
     elif choice == "q":
         print("Goodbye from terminal-toolkit. Keep shipping!")
