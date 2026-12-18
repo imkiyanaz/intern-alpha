@@ -52,7 +52,9 @@ while True:
     elif choice == "2":
         print("--- Tip calculator ---")
 
-        bill = float(input("Bill: "))
+        bill_input = input("Bill: ").strip().replace(",", "")
+        bill = float(bill_input)
+
         tip_percent = int(input("Tip percent: "))
         people = int(input("People: "))
 
