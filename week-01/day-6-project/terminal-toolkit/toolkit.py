@@ -1,5 +1,8 @@
 from menu import display_menu
 from router import route
+from converter import convert
+from parser import parse_request
+from formatter import format_result
 
 
 APP_NAME = "terminal-toolkit"
@@ -14,36 +17,23 @@ def banner():
 def unit_converter():
     print("--- Unit converter ---")
     print("Options: c2f, f2c, km2mi, mi2km, kg2lb, lb2kg")
+    print("Example: c2f 100")
 
-    kind = input("Conversion: ").strip().lower()
-    value = float(input("Value: "))
+    text = input("Conversion: ").strip()
 
-    if kind == "c2f":
-        result = value * 9 / 5 + 32
-        print(f"{value:.2f} C = {result:.2f} F")
+    if len(text.split()) == 1:
+        text += " " + input("Value: ").strip()
 
-    elif kind == "f2c":
-        result = (value - 32) * 5 / 9
-        print(f"{value:.2f} F = {result:.2f} C")
+    request = parse_request(text)
 
-    elif kind == "km2mi":
-        result = value * 0.621371
-        print(f"{value:.2f} km = {result:.2f} mi")
+    if request is None:
+        print("Invalid input. Use: c2f 100")
+        return
 
-    elif kind == "mi2km":
-        result = value / 0.621371
-        print(f"{value:.2f} mi = {result:.2f} km")
+    kind, value = request
+    result = convert(kind, value)
 
-    elif kind == "kg2lb":
-        result = value * 2.20462
-        print(f"{value:.2f} kg = {result:.2f} lb")
-
-    elif kind == "lb2kg":
-        result = value / 2.20462
-        print(f"{value:.2f} lb = {result:.2f} kg")
-
-    else:
-        print(f"Unknown conversion: {kind}")
+    print(format_result(kind, value, result))
 
 
 def tip_calculator():
