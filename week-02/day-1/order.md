@@ -1,0 +1,1 @@
+The order of conditions is important because Python executes the first matching condition. If we check scores greater than or equal to 60 first, even a score of 95 will receive a C. Therefore, we check the conditions from highest to lowest.
