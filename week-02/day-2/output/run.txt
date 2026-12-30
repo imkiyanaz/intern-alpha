@@ -1,0 +1,3 @@
+total: 5050
+evens: 50
+first multiple: 56
